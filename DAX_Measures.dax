@@ -1,0 +1,14 @@
+-- PhonePe Pulse Power BI DAX Measures
+Total Transactions = SUM(aggregated_transaction[trans_counts])
+Total Amount INR = SUM(aggregated_transaction[amount])
+Total Amount Crores = DIVIDE([Total Amount INR], 10000000)
+Avg Ticket Size = DIVIDE([Total Amount INR], [Total Transactions])
+Total Brand Users = SUM(aggregated_user[user_counts])
+Total Map Users = SUM(map_user[registered_user_counts])
+
+PY Amount INR = CALCULATE([Total Amount INR], DATEADD('Calendar'[Date], -1, YEAR))
+YoY Growth % = DIVIDE([Total Amount INR] - [PY Amount INR], [PY Amount INR])
+
+Start Year Amount = CALCULATE([Total Amount INR], FILTER(ALL(aggregated_transaction[year]), aggregated_transaction[year] = MIN(aggregated_transaction[year])))
+End Year Amount = CALCULATE([Total Amount INR], FILTER(ALL(aggregated_transaction[year]), aggregated_transaction[year] = MAX(aggregated_transaction[year])))
+CAGR % = (DIVIDE([End Year Amount], [Start Year Amount]) ^ DIVIDE(1, 4)) - 1

@@ -1,0 +1,16 @@
+{
+  "name": "PhonePe Pulse Theme",
+  "dataColors": [
+    "#5F259F",
+    "#00BFA5",
+    "#9B6BCC",
+    "#FF6D00",
+    "#2962FF",
+    "#00C853",
+    "#AA00FF",
+    "#607D8B"
+  ],
+  "background": "#F7F5FB",
+  "foreground": "#1E1B2E",
+  "tableAccent": "#5F259F"
+}
